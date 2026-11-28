@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/Pathfinder.jl",
     "ref": "dogfood",
-    "sha": "72b58cef402f10c6afba4f57bf38c3a5f0105786"
+    "sha": "2bca4aa6468290fb0e542da41faccc9f3039c46f"
   },
   "upstream": {
     "repo": "mlcolab/Pathfinder.jl",
     "ref": "main",
     "sha": "7a449c9f4ae01b49de3e6baf681496ef2e96c2b3"
   },
-  "prepared_at": "2026-11-18T12:28:07Z",
+  "prepared_at": "2026-11-28T09:51:29Z",
   "problems": [
     {
       "id": "shared-default-linesearch",
@@ -71,7 +71,7 @@
             "Separate default optimizers own distinct mutable termination flags"
           ],
           "result": "passed",
-          "detail": "2,291 of 2,291 checks passed on the merged line with Optim 2.3.2 and LineSearches 7.8.2. Julia used one thread."
+          "detail": "1,763 of 1,763 checks passed on the merged line with Optim 2.3.2, LineSearches 7.8.2 and OptimizationBase 5.10.2. Julia used one thread."
         },
         {
           "base": "7a449c9f4ae01b49de3e6baf681496ef2e96c2b3",
@@ -88,8 +88,8 @@
     {
       "id": "retain-only-best-fit",
       "role": "fix",
-      "title": "High-dimensional fits retain every intermediate distribution and its draws",
-      "summary": "Pathfinder retains a position, gradient and fitted distribution for each optimization step, along with intermediate ELBO draws. A caller who needs only the selected fit pays a storage cost that grows with both dimension and iteration count.",
+      "title": "High-dimensional fits retain every intermediate distribution, its draws and per-iteration diagnostics",
+      "summary": "Pathfinder retains a position, gradient and fitted distribution for each optimization step, along with every intermediate ELBO estimate and its draws. A caller who needs only the selected fit pays a storage cost that grows with both dimension and iteration count.",
       "repairs": [],
       "upstream_refs": [
         {
@@ -102,9 +102,9 @@
         }
       ],
       "draft": {
-        "title": "High-dimensional fits retain every intermediate distribution and its draws",
-        "body": "Pathfinder retains a position, gradient and fitted distribution for each optimization step, along with intermediate ELBO draws. A caller who needs only the selected fit pays a storage cost that grows with both dimension and iteration count.\n\n```julia\nusing Pathfinder, Random\nweights = exp10.(range(-2, 2; length=2000))\nlogp(x) = -sum(weights .* abs2.(x)) / 2\nfor k in (20, 80)\n    r = pathfinder(logp; init=ones(length(weights)), maxiters=k,\n                   ndraws=4, ndraws_elbo=4, rng=MersenneTwister(3))\n    @show k length(r.optim_trace.points) length(r.fit_distributions)\nend\n```\n\nThe fork adds `save_trace=false`. It updates the inverse-Hessian approximation and scores each candidate as the optimizer runs, retaining the winning fit and its draws. Scalar diagnostics still grow with iteration count. The default keeps the full trace. Online scoring uses a different random stream, so the winning iteration can differ by Monte Carlo variation.",
-        "prepared_at": "2026-11-18T12:28:07Z"
+        "title": "High-dimensional fits retain every intermediate distribution, its draws and per-iteration diagnostics",
+        "body": "Pathfinder retains a position, gradient and fitted distribution for each optimization step, along with every intermediate ELBO estimate and its draws. A caller who needs only the selected fit pays a storage cost that grows with both dimension and iteration count.\n\n```julia\nusing Pathfinder, Random\nweights = exp10.(range(-2, 2; length=2000))\nlogp(x) = -sum(weights .* abs2.(x)) / 2\nfor k in (20, 80)\n    r = pathfinder(logp; init=ones(length(weights)), maxiters=k,\n                   ndraws=4, ndraws_elbo=4, rng=MersenneTwister(3))\n    @show k length(r.optim_trace.points) length(r.fit_distributions) Base.summarysize(r)\nend\n```\n\nThe fork adds `save_trace=false`. It updates the inverse-Hessian approximation and scores each candidate as the optimizer runs, retaining only the winning fit, its ELBO estimate and its draws. The trace's points, log densities and gradients, `fit_distributions` and `elbo_estimates` are then empty, so retained memory does not grow with the iteration count. The winner is available as `fit_elbo_estimate` and `fit_log_density`; `fit_iteration` and `length(optim_trace) - 1` still report iteration numbers. The default keeps the full trace. Online scoring uses a different random stream, so the winning iteration can differ by Monte Carlo variation.",
+        "prepared_at": "2026-11-28T09:51:29Z"
       },
       "fix": {
         "branch": "save-trace-false",
@@ -115,9 +115,16 @@
             "original": [
               "c24c1317b2c7cd13f3c194944061549e2145b315"
             ]
+          },
+          {
+            "sha": "b084d1588ddcce03f71e8639cb7aa3480be102d1",
+            "title": "fix: bound retained diagnostics when save_trace is false",
+            "original": [
+              "b084d1588ddcce03f71e8639cb7aa3480be102d1"
+            ]
           }
         ],
-        "why_together": "The streaming inverse-Hessian state, online scoring, result storage and their tests are implemented in one commit. This option works independently of per-call line-search construction."
+        "why_together": "Apply the feature commit first, then the follow-up. The first implements the streaming inverse-Hessian state, online scoring, result storage and their tests. It still kept one log density and one ELBO record per iteration. The second removes those histories, so retained memory no longer depends on the iteration count, and exposes the selected fit through `fit_elbo_estimate` and `fit_log_density`. This option works independently of per-call line-search construction."
       },
       "depends_on": [],
       "requires": [],
@@ -137,7 +144,18 @@
             "Separate default optimizers own distinct mutable termination flags"
           ],
           "result": "passed",
-          "detail": "2,291 of 2,291 checks passed on the merged line with Optim 2.3.2 and LineSearches 7.8.2. Julia used one thread."
+          "detail": "1,763 of 1,763 checks passed on the merged line with Optim 2.3.2, LineSearches 7.8.2 and OptimizationBase 5.10.2. Julia used one thread."
+        },
+        {
+          "base": "7a449c9f4ae01b49de3e6baf681496ef2e96c2b3",
+          "julia": "1.10.12",
+          "bounds": "default",
+          "tests": [
+            "test/runtests.jl"
+          ],
+          "result": "passed",
+          "detail": "Reported in the pull request for its head b084d158, which is upstream main plus these two commits: 4,466 assertions passed with Optim 2.3.2 and OptimizationBase 5.10.1. Not rerun for this index.",
+          "evidence": "https://github.com/mlcolab/Pathfinder.jl/pull/437"
         }
       ]
     }
