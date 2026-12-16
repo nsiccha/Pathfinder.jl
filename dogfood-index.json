@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/Pathfinder.jl",
     "ref": "dogfood",
-    "sha": "2bca4aa6468290fb0e542da41faccc9f3039c46f"
+    "sha": "4168a50a0a6ae5cb8ecd450e5255b22dcbf296b0"
   },
   "upstream": {
     "repo": "mlcolab/Pathfinder.jl",
     "ref": "main",
     "sha": "7a449c9f4ae01b49de3e6baf681496ef2e96c2b3"
   },
-  "prepared_at": "2026-11-28T09:51:29Z",
+  "prepared_at": "2026-12-16T03:42:59Z",
   "problems": [
     {
       "id": "shared-default-linesearch",
@@ -156,6 +156,47 @@
           "result": "passed",
           "detail": "Reported in the pull request for its head b084d158, which is upstream main plus these two commits: 4,466 assertions passed with Optim 2.3.2 and OptimizationBase 5.10.1. Not rerun for this index.",
           "evidence": "https://github.com/mlcolab/Pathfinder.jl/pull/437"
+        }
+      ]
+    },
+    {
+      "id": "flexichains-07",
+      "role": "fix",
+      "title": "Pathfinder excludes FlexiChains 0.7 even without Turing",
+      "summary": "Julia checks the version bound for an optional dependency whenever the consumer installs it. Pathfinder allows FlexiChains only through 0.6, but FlexiChains first supports DocStringExtensions 0.10 in 0.7.2. A project that needs all three packages cannot resolve.",
+      "repairs": [],
+      "upstream_refs": [
+        {
+          "url": "https://github.com/mlcolab/Pathfinder.jl/pull/438",
+          "relation": "related"
+        }
+      ],
+      "draft": null,
+      "fix": {
+        "branch": "dogfood",
+        "commits": [
+          {
+            "sha": "4168a50a0a6ae5cb8ecd450e5255b22dcbf296b0",
+            "title": "Allow FlexiChains 0.7 alongside Pathfinder",
+            "original": [
+              "4168a50a0a6ae5cb8ecd450e5255b22dcbf296b0"
+            ]
+          }
+        ],
+        "why_together": "One compatibility entry adds the 0.7 series while retaining earlier ranges. The extension still requires Turing, which has its own version constraints."
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "2bca4aa6468290fb0e542da41faccc9f3039c46f",
+          "julia": "1.10.12",
+          "bounds": "default",
+          "tests": [
+            "Resolve a consumer with WarmupHMC 0.3.45 and FlexiChains, then repeat without FlexiChains"
+          ],
+          "result": "passed",
+          "detail": "The previous bound prevented resolution even without a consumer constraint on FlexiChains. The new bound allowed 0.7.2 and 0.7.5 with DocStringExtensions 0.10.2. Without FlexiChains the same 139 package versions resolved before and after the change. These checks cover resolution only. Turing was absent."
         }
       ]
     }
