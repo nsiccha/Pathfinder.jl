@@ -10,7 +10,7 @@
     "ref": "main",
     "sha": "7a449c9f4ae01b49de3e6baf681496ef2e96c2b3"
   },
-  "prepared_at": "2026-12-16T03:42:59Z",
+  "prepared_at": "2026-12-26T09:40:58Z",
   "problems": [
     {
       "id": "shared-default-linesearch",
@@ -163,9 +163,13 @@
       "id": "flexichains-07",
       "role": "fix",
       "title": "Pathfinder excludes FlexiChains 0.7 even without Turing",
-      "summary": "Julia checks the version bound for an optional dependency whenever the consumer installs it. Pathfinder allows FlexiChains only through 0.6, but FlexiChains first supports DocStringExtensions 0.10 in 0.7.2. A project that needs all three packages cannot resolve.",
+      "summary": "Julia checks the version bound for an optional dependency whenever the consumer installs it. Pathfinder allows FlexiChains only through 0.6, but FlexiChains first supports DocStringExtensions 0.10 in 0.7.2. A project that needs all three packages cannot resolve. Pull request #438 closed without merging. Its successor #441 proposes the same FlexiChains bound as the fork alongside two other dependency updates.",
       "repairs": [],
       "upstream_refs": [
+        {
+          "url": "https://github.com/mlcolab/Pathfinder.jl/pull/441",
+          "relation": "fixes"
+        },
         {
           "url": "https://github.com/mlcolab/Pathfinder.jl/pull/438",
           "relation": "related"
