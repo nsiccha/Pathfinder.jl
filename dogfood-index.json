@@ -3,14 +3,14 @@
   "line": {
     "repo": "nsiccha/Pathfinder.jl",
     "ref": "dogfood",
-    "sha": "4168a50a0a6ae5cb8ecd450e5255b22dcbf296b0"
+    "sha": "b9e928cbb6adb06d4d10b605cec68a9146ea5598"
   },
   "upstream": {
     "repo": "mlcolab/Pathfinder.jl",
     "ref": "main",
-    "sha": "7a449c9f4ae01b49de3e6baf681496ef2e96c2b3"
+    "sha": "fa390c12e9e4d04b3c50ffad5308f422d9c9c222"
   },
-  "prepared_at": "2026-12-26T09:40:58Z",
+  "prepared_at": "2027-01-02T09:46:01Z",
   "problems": [
     {
       "id": "shared-default-linesearch",
@@ -20,19 +20,15 @@
       "repairs": [],
       "upstream_refs": [
         {
-          "url": "https://github.com/mlcolab/Pathfinder.jl/issues/248",
+          "url": "https://github.com/JuliaBayes/Pathfinder.jl/issues/248",
           "relation": "reports"
         },
         {
-          "url": "https://github.com/mlcolab/Pathfinder.jl/pull/249",
+          "url": "https://github.com/JuliaBayes/Pathfinder.jl/pull/249",
           "relation": "fixes"
         }
       ],
-      "draft": {
-        "title": "Independently constructed default optimizers share mutable line-search state",
-        "body": "Two optimizers created for separate Pathfinder calls share the Hager–Zhang termination flag. Parallel fits can therefore interfere even with separate RNGs.\n\n```julia\nusing Pathfinder\na = Pathfinder.default_optimizer(6)\nb = Pathfinder.default_optimizer(6)\na.linesearch!.mayterminate[] = true\n@show b.linesearch!.mayterminate[]    # expected false for a fresh optimizer\n```\n\nUpstream constructs the default line search once at module load. Constructing it inside the optimizer factory gives each fit a separate mutable flag. This can be tested deterministically without relying on a race between threads.",
-        "prepared_at": "2026-11-18T12:28:07Z"
-      },
+      "draft": null,
       "fix": {
         "branch": "dogfood",
         "commits": [
@@ -82,6 +78,14 @@
           ],
           "result": "passed",
           "detail": "Two checks reproduced shared mutable state on upstream. On dogfood the two flags were distinct and a write through one optimizer left the other unchanged."
+        },
+        {
+          "base": "b9e928cbb6adb06d4d10b605cec68a9146ea5598",
+          "result": "not-run",
+          "tests": [
+            "Compare package sources, extensions, project metadata and executable tests against the previous fork revision"
+          ],
+          "detail": "Upstream #442 updated links after the move to JuliaBayes. The package source, extensions and project metadata are identical. Only two comments changed in the test suite. No Julia tests were rerun. Earlier results apply to the revisions shown."
         }
       ]
     },
@@ -93,19 +97,15 @@
       "repairs": [],
       "upstream_refs": [
         {
-          "url": "https://github.com/mlcolab/Pathfinder.jl/issues/213",
+          "url": "https://github.com/JuliaBayes/Pathfinder.jl/issues/213",
           "relation": "reports"
         },
         {
-          "url": "https://github.com/mlcolab/Pathfinder.jl/pull/437",
+          "url": "https://github.com/JuliaBayes/Pathfinder.jl/pull/437",
           "relation": "fixes"
         }
       ],
-      "draft": {
-        "title": "High-dimensional fits retain every intermediate distribution, its draws and per-iteration diagnostics",
-        "body": "Pathfinder retains a position, gradient and fitted distribution for each optimization step, along with every intermediate ELBO estimate and its draws. A caller who needs only the selected fit pays a storage cost that grows with both dimension and iteration count.\n\n```julia\nusing Pathfinder, Random\nweights = exp10.(range(-2, 2; length=2000))\nlogp(x) = -sum(weights .* abs2.(x)) / 2\nfor k in (20, 80)\n    r = pathfinder(logp; init=ones(length(weights)), maxiters=k,\n                   ndraws=4, ndraws_elbo=4, rng=MersenneTwister(3))\n    @show k length(r.optim_trace.points) length(r.fit_distributions) Base.summarysize(r)\nend\n```\n\nThe fork adds `save_trace=false`. It updates the inverse-Hessian approximation and scores each candidate as the optimizer runs, retaining only the winning fit, its ELBO estimate and its draws. The trace's points, log densities and gradients, `fit_distributions` and `elbo_estimates` are then empty, so retained memory does not grow with the iteration count. The winner is available as `fit_elbo_estimate` and `fit_log_density`; `fit_iteration` and `length(optim_trace) - 1` still report iteration numbers. The default keeps the full trace. Online scoring uses a different random stream, so the winning iteration can differ by Monte Carlo variation.",
-        "prepared_at": "2026-11-28T09:51:29Z"
-      },
+      "draft": null,
       "fix": {
         "branch": "save-trace-false",
         "commits": [
@@ -156,6 +156,14 @@
           "result": "passed",
           "detail": "Reported in the pull request for its head b084d158, which is upstream main plus these two commits: 4,466 assertions passed with Optim 2.3.2 and OptimizationBase 5.10.1. Not rerun for this index.",
           "evidence": "https://github.com/mlcolab/Pathfinder.jl/pull/437"
+        },
+        {
+          "base": "b9e928cbb6adb06d4d10b605cec68a9146ea5598",
+          "result": "not-run",
+          "tests": [
+            "Compare package sources, extensions, project metadata and executable tests against the previous fork revision"
+          ],
+          "detail": "Upstream #442 updated links after the move to JuliaBayes. The package source, extensions and project metadata are identical. Only two comments changed in the test suite. No Julia tests were rerun. Earlier results apply to the revisions shown."
         }
       ]
     },
@@ -167,11 +175,11 @@
       "repairs": [],
       "upstream_refs": [
         {
-          "url": "https://github.com/mlcolab/Pathfinder.jl/pull/441",
+          "url": "https://github.com/JuliaBayes/Pathfinder.jl/pull/441",
           "relation": "fixes"
         },
         {
-          "url": "https://github.com/mlcolab/Pathfinder.jl/pull/438",
+          "url": "https://github.com/JuliaBayes/Pathfinder.jl/pull/438",
           "relation": "related"
         }
       ],
@@ -201,6 +209,14 @@
           ],
           "result": "passed",
           "detail": "The previous bound prevented resolution even without a consumer constraint on FlexiChains. The new bound allowed 0.7.2 and 0.7.5 with DocStringExtensions 0.10.2. Without FlexiChains the same 139 package versions resolved before and after the change. These checks cover resolution only. Turing was absent."
+        },
+        {
+          "base": "b9e928cbb6adb06d4d10b605cec68a9146ea5598",
+          "result": "not-run",
+          "tests": [
+            "Compare package sources, extensions, project metadata and executable tests against the previous fork revision"
+          ],
+          "detail": "Upstream #442 updated links after the move to JuliaBayes. The package source, extensions and project metadata are identical. Only two comments changed in the test suite. No Julia tests were rerun. Earlier results apply to the revisions shown."
         }
       ]
     }
