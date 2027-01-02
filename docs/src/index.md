@@ -45,3 +45,7 @@ Pathfinder uses several packages for extended functionality:
 - [Distributions.jl](https://juliastats.org/Distributions.jl/stable/)/[PDMats.jl](https://github.com/JuliaStats/PDMats.jl): fits can be used anywhere a `Distribution` can be used
 - [LogDensityProblems.jl](https://www.tamaspapp.eu/LogDensityProblems.jl/stable/): defining the log-density function, gradient, and Hessian
 - [ProgressLogging.jl](https://julialogging.github.io/ProgressLogging.jl/stable/): In Pluto, Juno, and VSCode, nested progress bars are shown. In the REPL, use TerminalLoggers.jl to get progress bars.
+
+## Acknowledgments
+
+Pathfinder.jl began as a personal project by [Seth Axen](https://github.com/sethaxen) and was developed for a time at [@mlcolab](https://github.com/mlcolab) (University of Tübingen).

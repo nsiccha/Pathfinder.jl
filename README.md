@@ -1,15 +1,17 @@
 # Pathfinder.jl: Parallel quasi-Newton variational inference
 
-[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://mlcolab.github.io/Pathfinder.jl/stable)
-[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://mlcolab.github.io/Pathfinder.jl/dev)
-[![Build Status](https://github.com/mlcolab/Pathfinder.jl/workflows/CI/badge.svg)](https://github.com/mlcolab/Pathfinder.jl/actions)
-[![Coverage](https://codecov.io/gh/mlcolab/Pathfinder.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/mlcolab/Pathfinder.jl)
+[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://juliabayes.org/Pathfinder.jl/stable)
+[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://juliabayes.org/Pathfinder.jl/dev)
+[![Build Status](https://github.com/JuliaBayes/Pathfinder.jl/workflows/CI/badge.svg)](https://github.com/JuliaBayes/Pathfinder.jl/actions)
+[![Coverage](https://codecov.io/gh/JuliaBayes/Pathfinder.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/JuliaBayes/Pathfinder.jl)
 [![Code Style: Blue](https://img.shields.io/badge/code%20style-blue-4495d1.svg)](https://github.com/invenia/BlueStyle)
 [![ColPrac: Contributor's Guide on Collaborative Practices for Community Packages](https://img.shields.io/badge/ColPrac-Contributor's%20Guide-blueviolet)](https://github.com/SciML/ColPrac)
 [![DOI](https://zenodo.org/badge/417810442.svg)](https://doi.org/10.5281/zenodo.5914975)
 
 
 An implementation of Pathfinder, [^Zhang2021] a variational method for initializing Markov chain Monte Carlo (MCMC) methods.
+
+Pathfinder.jl began as a personal project by [Seth Axen](https://github.com/sethaxen) and was developed for a time at [@mlcolab](https://github.com/mlcolab) (University of Tübingen).
 
 [^Zhang2021]: Lu Zhang, Bob Carpenter, Andrew Gelman, Aki Vehtari (2021).
               Pathfinder: Parallel quasi-Newton variational inference.

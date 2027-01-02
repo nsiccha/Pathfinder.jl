@@ -52,11 +52,11 @@ withenv("COLUMNS" => 100) do
     return makedocs(;
         modules=[Pathfinder, PathfinderAdvancedHMCExt, PathfinderTuringExt],
         authors="Seth Axen <seth.axen@gmail.com> and contributors",
-        repo=Remotes.GitHub("mlcolab", "Pathfinder.jl"),
+        repo=Remotes.GitHub("JuliaBayes", "Pathfinder.jl"),
         sitename="Pathfinder.jl",
         format=Documenter.HTML(;
             prettyurls=get(ENV, "CI", "false") == "true",
-            canonical="https://mlcolab.github.io/Pathfinder.jl",
+            canonical="https://juliabayes.org/Pathfinder.jl/stable/",
             assets=String["assets/citations.css"],
         ),
         pages=[
@@ -76,7 +76,7 @@ withenv("COLUMNS" => 100) do
 end
 
 deploydocs(;
-    repo="github.com/mlcolab/Pathfinder.jl",
+    repo="github.com/JuliaBayes/Pathfinder.jl",
     devbranch="main",
     push_preview=HAS_GH_DEPLOY_SECRETS,
 )

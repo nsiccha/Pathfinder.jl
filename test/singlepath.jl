@@ -23,7 +23,7 @@ using Test
             ℓ = build_logdensityproblem(logp, 5, 2)
             init = randn(dim)
             Random.seed!(rng, seed)
-            # less restrictive type check to work around https://github.com/mlcolab/Pathfinder.jl/issues/142
+            # less restrictive type check to work around https://github.com/JuliaBayes/Pathfinder.jl/issues/142
             # TODO: remove this workaround once the issue is fixed
             result = @inferred PathfinderResult pathfinder(ℓ; init, ndraws, rng, ntasks)
             @test result isa PathfinderResult
@@ -87,7 +87,7 @@ using Test
         optimizer = Optim.LBFGS(; m=6)
         @testset for rng in rngs, ntasks in unique((1, Threads.nthreads()))
             Random.seed!(rng, seed)
-            # less restrictive type check to work around https://github.com/mlcolab/Pathfinder.jl/issues/142
+            # less restrictive type check to work around https://github.com/JuliaBayes/Pathfinder.jl/issues/142
             # TODO: remove this workaround once the issue is fixed
             result = @inferred PathfinderResult pathfinder(
                 ℓ; rng, optimizer, ndraws_elbo, ntasks
